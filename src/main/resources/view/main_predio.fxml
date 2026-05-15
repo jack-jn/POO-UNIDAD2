@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane
+        xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="pe.edu.upeu.controller.MainPredioController"
+            prefWidth="900" prefHeight="600">
+
+
+    <children>
+
+        <VBox spacing="10" layoutX="20" layoutY="20">
+
+            <!-- Campos -->
+            <HBox spacing="10">
+                <TextField fx:id="txtClave" promptText="Clave Catastral"/>
+                <TextField fx:id="txtPropietario" promptText="Propietario"/>
+                <TextField fx:id="txtDireccion" promptText="Dirección"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <TextField fx:id="txtMonto" promptText="Monto Adeudado"/>
+                <TextField fx:id="txtAnios" promptText="Años Deuda"/>
+                <ComboBox fx:id="cbEstado" promptText="Estado"/>
+            </HBox>
+
+            <!-- Botones -->
+            <HBox spacing="10">
+                <Button text="Guardar" onAction="#guardar"/>
+                <Button text="Actualizar" onAction="#actualizar"/>
+                <Button text="Eliminar" onAction="#eliminar"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <TextField fx:id="txtFiltroMonto" promptText="Filtrar por monto"/>
+                <Button text="Filtrar Monto" onAction="#filtrarMonto"/>
+
+                <TextField fx:id="txtFiltroAnios" promptText="Filtrar por años"/>
+                <Button text="Filtrar Años" onAction="#filtrarAnios"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <Button text="Marcar como PAGADO" onAction="#marcarPagado"/>
+                <Button text="Mostrar Todos" onAction="#listar"/>
+            </HBox>
+
+            <!-- Tabla -->
+            <TableView fx:id="tablaPredios" prefWidth="850" prefHeight="400"
+                       onMouseClicked="#seleccionar">
+
+                <columns>
+                    <TableColumn fx:id="colClave" text="Clave" prefWidth="120"/>
+                    <TableColumn fx:id="colPropietario" text="Propietario" prefWidth="150"/>
+                    <TableColumn fx:id="colDireccion" text="Dirección" prefWidth="150"/>
+                    <TableColumn fx:id="colMonto" text="Monto" prefWidth="100"/>
+                    <TableColumn fx:id="colAnios" text="Años" prefWidth="80"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                </columns>
+
+            </TableView>
+
+        </VBox>
+
+    </children>
+
+</AnchorPane>
